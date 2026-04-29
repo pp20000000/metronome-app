@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Metronome">
+<meta name="theme-color" content="#000000">
+<title>Metronome</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEkklEQVR4nO3d226rMBBAUTjq//9yzgMSqkyGYs/FZmav9yap2TEOELJtAAAAAAAAAAAAAAA/e9gzfT6fsOdKb98jNpz7c9CEK9dKHB+aLMI4JeLyoF+ziJkJi4gZYfsN1rxumnDlOtqWj0UWsziN/D+TR9koY6pmtK1Wezab8PerIYuJbDeE2cxxoIy5bMffII6zVspYwbkV9DsXbRwczFiZcuv8WL2OrmmDpHp1De++7yYjrNoRDOxQyEJj7B04vLs3XpDeowyl4AEcnzl6w+RAyLDhoVNOHkEzR/P5mzK6NCMWNn9ExMEhMhPxfQzGMTZfUYZS7wAqj3m4zxzBa6jP56N5xrl/3vtc3k8R92mFacNE5DCGfpTFuxAHRMQBEXFARBwQEQdExAERcUBEHBARB0TEARFxQEQcEJldfb4I5UnLuX++muQzB5c0a2SbOU5koZdw5mgux6KSYQnjgJWEcVxXhUweYxLGASs542DyMJEzDphIG0ey41FTpI3jij1Lr0JxoFfmOFiWKmWOA0rJ42BZqpE8jiv2LM+ViwPP5Y+DZemw/HFgWIk4vk4ekXfheakScdygjxtV4rj5TEsfkipx3BdAH1+ViOPJtqePqxJxYAxxQEQcEBEHRCXieHJulvO3VyXi2P7a9pTxVZU4NgroVyiOTe6Dgxxf1Ypj43eiepSL40AfTxSN44o9yxVxQFQ3Di4f/FPdOPCn0nGwLL0XF8crJu31X2TkK3SPg3enk4CBDd2tLPi+fNeyNPi1RcQx5XfY84n/1fegmaPpY6lE1p88mhEL21PH3cF43/cX3Tt22ZeX9hepWZwqBQ9g9L3Pj39v2fflsqa8r+bcGH/NKeRMds2XFy/tryYMoIlG6cPnuEccEBEHRMQB0ZwFKR9le5X4KEsWY45xC06k+lnZdwkewLiZo/nHOKjwXHNOKmzogmaO5qQiZXRpRixs/oiIY8rp5nzi++Cs7JtkW5CyCHUSMLBxMwfThom0F/vgXYgDIuKAiDggIg6IiAMi4oCIOCAiDntpDgrniWOFTbLa14CVUn1vZcrlUr+fetazO8kTx/lFy+BEUmZxyBPHITKRxFkcssVxCEskaxaHPAvSK+/rEXOXseWO45B+E/rJHweGEQdExAERcUBEHBARB0TEARFxQJTz8Pm9sbPqBQ+mVYlDf5lFwa+D54/jaxZjW/d8qIkXjkTKHIf57WKae3OnTyTtgtTvdjGzbqUSL2ccAeuDCn1k3q14T/jpfwEiZxyR6wDWHKiIOCAiDoiIAyLigIg4IBqM4/z89vxTfuLjAZG6hlH5nTz3mSPxYYC5AgaWn9R4k+ABHI/j+Z6lwmmIAL0njPTf8w6aOZo+SKRLM2Jhe2rt03TlSRN6D8swuT2E2czxZMOzOFXqLUNJG0fv9uZnmsaMjZtyqG22U/p73LyI4bYwXpCyqpjLdvzN3uj8+ONcHuNvNnM0r4YpJJLTO9P+/c0UEsl1tF22nOH3iPBVzAhH3KYT3ry+fuHxoL+RiCvfe2n6PXSDSgyxjwYAAAAAAAAAAAAAAKjoPx9f3lD36ILZAAAAAElFTkSuQmCC">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
+:root{--green:#01696f;--green-dim:#0a3d40;--bg:#000;--surface:#111;--border:#222;--text:#fff;--muted:#666}
+html,body{height:100%;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,'Helvetica Neue',sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* STATUS */
+.topbar{position:absolute;top:calc(16px + env(safe-area-inset-top));left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
+.status{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:.3s}
+.status-dot.on{background:var(--green);box-shadow:0 0 6px var(--green)}
+.gear{width:40px;height:40px;display:grid;place-items:center;color:var(--muted);cursor:pointer;border:none;background:0 0}
+.gear svg{transition:transform .4s}
+.gear.open svg{transform:rotate(120deg)}
+
+/* MAIN */
+.main{display:flex;flex-direction:column;align-items:center;gap:36px;width:100%;padding:0 28px}
+.bpm-wrap{text-align:center}
+.bpm-label{font-size:.65rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px}
+.bpm-num{font-size:clamp(4rem,18vw,6.5rem);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bpm-row{display:flex;align-items:center;gap:14px;margin-top:10px;justify-content:center}
+.adj{width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:.15s}
+.adj:active{background:var(--border)}
+input[type=range]{-webkit-appearance:none;width:130px;height:3px;border-radius:2px;background:var(--border);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--green);cursor:pointer;box-shadow:0 0 8px #01696f66}
+
+/* METER */
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:300px}
+.dot{aspect-ratio:1;border-radius:16px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-weight:700;font-size:1.1rem;color:var(--muted);transition:all .07s ease}
+.dot.on{background:var(--green);color:#fff;border-color:var(--green);transform:scale(1.07);box-shadow:0 0 14px #01696f55}
+
+/* PLAY BUTTON */
+.play-wrap{display:flex;align-items:center;gap:18px}
+.tap{padding:11px 22px;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.85rem;font-weight:600;cursor:pointer;transition:.15s}
+.tap:active{background:var(--border)}
+.play{width:76px;height:76px;border-radius:50%;background:var(--green);border:none;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 #01696f44;transition:.15s}
+.play:active{transform:scale(.92)}
+.play.on{box-shadow:0 0 0 8px #01696f22}
+.play svg{fill:#fff;width:26px;height:26px}
+.spacer{width:68px}
+
+/* DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:200;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;bottom:0;left:0;right:0;background:#141414;border-radius:22px 22px 0 0;z-index:300;padding:20px 22px calc(28px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .38s cubic-bezier(.16,1,.3,1);max-height:82dvh;overflow-y:auto}
+.drawer.open{transform:translateY(0)}
+.handle{width:38px;height:4px;background:#333;border-radius:2px;margin:0 auto 18px}
+.dlabel{font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}
+.chip{padding:11px 8px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--muted);text-align:center;cursor:pointer;font-size:.82rem;transition:.15s}
+.chip strong{display:block;font-size:.95rem;color:var(--text);margin-bottom:2px}
+.chip.active{background:#01696f22;border-color:var(--green);color:#4fa9b0}
+.chip.active strong{color:var(--green)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.preset{padding:9px 4px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;text-align:center;font-size:.82rem}
+.preset strong{display:block;font-size:1rem;color:var(--text)}
+.field{margin-bottom:18px}
+.field label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:6px}
+.field input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px;color:var(--text);font-size:1rem}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:10px}
+.sml{padding:11px;border-radius:13px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.82rem;font-weight:600;cursor:pointer;text-align:center}
+.sml.on{background:#01696f22;border-color:var(--green);color:#4fa9b0}
+.seq-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.scard{padding:8px 4px;border-radius:11px;background:var(--surface);border:1px solid var(--border);text-align:center;font-size:.78rem;color:var(--muted)}
+.scard strong{display:block;font-size:.95rem;color:var(--text)}
+.scard.active{background:#01696f22;border-color:var(--green)}
+.scard.active strong{color:var(--green)}
+.seq-info{font-size:.78rem;color:#4fa9b0;margin-top:8px;text-align:center;min-height:18px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="status">
+    <div class="status-dot" id="sdot"></div>
+    <span id="slabel">หยุด</span>
+  </div>
+  <button class="gear" id="gearBtn" aria-label="ตั้งค่า">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="handle"></div>
+
+  <div class="dlabel">Subdivision</div>
+  <div class="grid2" id="subGrid">
+    <button class="chip active" data-sub="1"><strong>Quarter</strong>1 click/beat</button>
+    <button class="chip" data-sub="2"><strong>8th Note</strong>2 click/beat</button>
+    <button class="chip" data-sub="3"><strong>Triplet</strong>3 click/beat</button>
+    <button class="chip" data-sub="4"><strong>16th Note</strong>4 click/beat</button>
+  </div>
+
+  <div class="dlabel">Preset BPM</div>
+  <div class="presets">
+    <button class="preset" data-bpm="60"><strong>60</strong>Largo</button>
+    <button class="preset" data-bpm="80"><strong>80</strong>Andante</button>
+    <button class="preset" data-bpm="100"><strong>100</strong>Moderato</button>
+    <button class="preset" data-bpm="120"><strong>120</strong>Allegro</button>
+  </div>
+
+  <div class="dlabel">บันทึกซ้อม</div>
+  <div class="row2">
+    <div class="field" style="margin:0"><label>ลำดับ BPM (คั่นด้วย -)</label><input id="seqIn" type="text" value="70-80-90-100" inputmode="text"></div>
+    <div class="field" style="margin:0"><label>นาที/ช่วง</label><input id="seqMin" type="number" min="0.5" step="0.5" value="2" inputmode="decimal"></div>
+  </div>
+  <div class="grid2" style="margin-top:10px;margin-bottom:0">
+    <button class="sml" id="applySeq">ใช้ลำดับ</button>
+    <button class="sml" id="loopSeq">เปิดวน</button>
+  </div>
+  <div class="seq-cards" id="seqCards"></div>
+  <div class="seq-info" id="seqInfo"></div>
+</div>
+
+<div class="main">
+  <div class="bpm-wrap">
+    <div class="bpm-label">BPM</div>
+    <div class="bpm-num" id="bpmNum">80</div>
+    <div class="bpm-row">
+      <button class="adj" id="minusBtn">−</button>
+      <input type="range" id="slider" min="40" max="220" value="80">
+      <button class="adj" id="plusBtn">+</button>
+    </div>
+  </div>
+
+  <div class="meter" id="meter">
+    <div class="dot">1</div>
+    <div class="dot">2</div>
+    <div class="dot">3</div>
+    <div class="dot">4</div>
+  </div>
+
+  <div class="play-wrap">
+    <button class="tap" id="tapBtn">Tap</button>
+    <button class="play" id="playBtn">
+      <svg id="playIcon" viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+    </button>
+    <div class="spacer"></div>
+  </div>
+</div>
+
+<script>
+// ── Metronome Class ──────────────────────────────
+class Metronome {
+  constructor(tempo=80){
+    this.audioContext=null;
+    this.notesInQueue=[];
+    this.currentBeatInBar=0;
+    this.beatsPerBar=4;
+    this.tempo=tempo;
+    this.lookahead=25;
+    this.scheduleAheadTime=0.1;
+    this.nextNoteTime=0.0;
+    this.isRunning=false;
+    this.intervalID=null;
+    this.subdivision=1;
+    this.subBeat=0;
+    this.onBeat=null;
+  }
+  nextNote(){
+    const spb=60.0/this.tempo/this.subdivision;
+    this.nextNoteTime+=spb;
+    this.subBeat++;
+    if(this.subBeat>=this.subdivision){this.subBeat=0;this.currentBeatInBar++;if(this.currentBeatInBar>=this.beatsPerBar)this.currentBeatInBar=0;}
+  }
+  scheduleNote(beat,sub,time){
+    this.notesInQueue.push({note:beat,time});
+    const osc=this.audioContext.createOscillator();
+    const env=this.audioContext.createGain();
+    const isAccent=beat===0&&sub===0, isMain=sub===0;
+    osc.frequency.value=isAccent?1400:isMain?950:640;
+    const peak=isAccent?.42:isMain?.2:.09;
+    env.gain.setValueAtTime(.0001,time);
+    env.gain.exponentialRampToValueAtTime(peak,time+.001);
+    env.gain.exponentialRampToValueAtTime(.0001,time+.038);
+    osc.connect(env);env.connect(this.audioContext.destination);
+    osc.start(time);osc.stop(time+.05);
+    if(sub===0){const delay=Math.max(0,(time-this.audioContext.currentTime)*1000);setTimeout(()=>{if(this.onBeat)this.onBeat(beat);},delay);}
+  }
+  scheduler(){
+    while(this.nextNoteTime<this.audioContext.currentTime+this.scheduleAheadTime){
+      this.scheduleNote(this.currentBeatInBar,this.subBeat,this.nextNoteTime);
+      this.nextNote();
+    }
+  }
+  start(){
+    if(this.isRunning)return;
+    if(!this.audioContext)this.audioContext=new(window.AudioContext||window.webkitAudioContext)();
+    this.audioContext.resume();
+    this.isRunning=true;
+    this.currentBeatInBar=0;this.subBeat=0;
+    this.nextNoteTime=this.audioContext.currentTime+.05;
+    this.intervalID=setInterval(()=>this.scheduler(),this.lookahead);
+  }
+  stop(){this.isRunning=false;clearInterval(this.intervalID);}
+  startStop(){this.isRunning?this.stop():this.start();}
+}
+
+// ── Init ──────────────────────────────────────────
+const metro=new Metronome(80);
+const dots=[...document.querySelectorAll('.dot')];
+const bpmNum=document.getElementById('bpmNum');
+const slider=document.getElementById('slider');
+const playBtn=document.getElementById('playBtn');
+const playIcon=document.getElementById('playIcon');
+const sdot=document.getElementById('sdot');
+const slabel=document.getElementById('slabel');
+const gearBtn=document.getElementById('gearBtn');
+const overlay=document.getElementById('overlay');
+const drawer=document.getElementById('drawer');
+const tapBtn=document.getElementById('tapBtn');
+
+metro.onBeat=b=>{dots.forEach((d,i)=>d.classList.toggle('on',i===b));};
+
+// ── Tempo ─────────────────────────────────────────
+function setTempo(v){
+  metro.tempo=Math.max(40,Math.min(220,+v));
+  bpmNum.textContent=metro.tempo;
+  slider.value=metro.tempo;
+}
+slider.addEventListener('input',e=>setTempo(e.target.value));
+document.getElementById('minusBtn').addEventListener('click',()=>setTempo(metro.tempo-1));
+document.getElementById('plusBtn').addEventListener('click',()=>setTempo(metro.tempo+1));
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>setTempo(b.dataset.bpm)));
+
+// ── Play / Stop ───────────────────────────────────
+playBtn.addEventListener('click',()=>{
+  metro.startStop();
+  const on=metro.isRunning;
+  playIcon.innerHTML=on?'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>':'<polygon points="6,3 20,12 6,21"/>';
+  playBtn.classList.toggle('on',on);
+  sdot.classList.toggle('on',on);
+  slabel.textContent=on?'กำลังเล่น':'หยุด';
+  if(!on)dots.forEach(d=>d.classList.remove('on'));
+  if(seqLoopOn&&on)startLoop();else stopLoop();
+});
+
+// ── Subdivision ───────────────────────────────────
+document.querySelectorAll('[data-sub]').forEach(b=>b.addEventListener('click',()=>{
+  metro.subdivision=+b.dataset.sub;
+  document.querySelectorAll('[data-sub]').forEach(x=>x.classList.toggle('active',x===b));
+}));
+
+// ── Gear / Drawer ────────────────────────────────
+gearBtn.addEventListener('click',()=>{
+  const op=drawer.classList.toggle('open');
+  overlay.classList.toggle('open',op);
+  gearBtn.classList.toggle('open',op);
+});
+overlay.addEventListener('click',()=>{
+  drawer.classList.remove('open');overlay.classList.remove('open');gearBtn.classList.remove('open');
+});
+
+// ── Tap Tempo ─────────────────────────────────────
+const taps=[];
+tapBtn.addEventListener('click',()=>{
+  const now=performance.now();
+  if(taps.length&&now-taps[taps.length-1]>2200)taps.length=0;
+  taps.push(now);if(taps.length>8)taps.shift();
+  if(taps.length>=3){
+    const avg=taps.slice(1).map((t,i)=>t-taps[i]).reduce((a,b)=>a+b)/(taps.length-1);
+    setTempo(Math.round(60000/avg));
+  }
+});
+
+// ── Practice Sequence ─────────────────────────────
+let seq=[70,80,90,100],seqMinVal=2,seqIdx=0,seqLoopOn=false,seqTimerID=null,stepEnd=0;
+const seqCards=document.getElementById('seqCards');
+const seqInfo=document.getElementById('seqInfo');
+const loopBtn=document.getElementById('loopSeq');
+
+function renderSeq(){
+  seqCards.innerHTML=seq.map((b,i)=>`<div class="scard${seqLoopOn&&i===seqIdx?' active':''}"><strong>${b}</strong>ช่วง${i+1}</div>`).join('');
+  loopBtn.classList.toggle('on',seqLoopOn);
+  loopBtn.textContent=seqLoopOn?'ปิดวน':'เปิดวน';
+}
+function parseSeq(){
+  const v=document.getElementById('seqIn').value.split(/[^0-9]+/).map(Number).filter(n=>n>=20&&n<=300);
+  if(v.length)seq=v;seqMinVal=Math.max(.5,+document.getElementById('seqMin').value||2);seqIdx=0;renderSeq();
+}
+function startLoop(){
+  stopLoop();stepEnd=Date.now()+seqMinVal*60000;
+  seqTimerID=setInterval(()=>{
+    if(!metro.isRunning){stopLoop();return;}
+    const rem=stepEnd-Date.now();
+    if(rem<=0){seqIdx=(seqIdx+1)%seq.length;setTempo(seq[seqIdx]);stepEnd=Date.now()+seqMinVal*60000;renderSeq();}
+    const s=Math.max(0,Math.round(rem/1000));
+    seqInfo.textContent=`ช่วง${seqIdx+1}/${seq.length} · เหลือ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  },300);
+}
+function stopLoop(){clearInterval(seqTimerID);seqInfo.textContent='';}
+
+document.getElementById('applySeq').addEventListener('click',()=>{parseSeq();if(seqLoopOn)setTempo(seq[0]);});
+loopBtn.addEventListener('click',()=>{
+  parseSeq();seqLoopOn=!seqLoopOn;
+  if(seqLoopOn){seqIdx=0;setTempo(seq[0]);if(metro.isRunning)startLoop();}
+  else stopLoop();renderSeq();
+});
+renderSeq();
+
+// ── Keyboard shortcuts ────────────────────────────
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();playBtn.click();}
+  if(e.key==='ArrowUp')setTempo(metro.tempo+1);
+  if(e.key==='ArrowDown')setTempo(metro.tempo-1);
+});
+</script>
+</body>
+</html>
